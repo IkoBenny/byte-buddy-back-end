@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 import org.bson.Document;
 import org.bson.conversions.Bson;
@@ -53,7 +52,7 @@ public class BoxScoreRepository {
 
 	/** Matches "DET", or the start of any word in "Detroit Pistons". */
 	private static Bson playedAs(String side, String team) {
-		Pattern name = Pattern.compile("\\b" + Pattern.quote(team), Pattern.CASE_INSENSITIVE);
-		return or(eq(side + ".abbrev", team.toUpperCase(Locale.ROOT)), regex(side + ".name", name));
+		return or(eq(side + ".abbrev", team.toUpperCase(Locale.ROOT)),
+				regex(side + ".name", NameFilter.pattern(team)));
 	}
 }

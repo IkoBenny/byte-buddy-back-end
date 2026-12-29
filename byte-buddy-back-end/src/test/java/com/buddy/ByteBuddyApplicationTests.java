@@ -25,7 +25,7 @@ class ByteBuddyApplicationTests {
 
 	@Test
 	void otherWebsitesCannotSaveNotes() throws Exception {
-		for (String path : new String[] { "/players", "/teams" }) {
+		for (String path : new String[] { "/players", "/teams", "/games", "/coaches" }) {
 			// Browsers ask permission like this before sending JSON to another site.
 			mvc.perform(options(path).header("Origin", "https://example.com")
 					.header("Access-Control-Request-Method", "POST")
