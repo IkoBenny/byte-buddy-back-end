@@ -44,6 +44,11 @@
   <build>
     <sourceDirectory>byte-buddy-back-end/src/main/java</sourceDirectory>
     <testSourceDirectory>byte-buddy-back-end/src/test/java</testSourceDirectory>
+    <resources>
+      <resource>
+        <directory>byte-buddy-back-end/src/main/resources</directory>
+      </resource>
+    </resources>
     <plugins>
       <plugin>   
         <artifactId>maven-compiler-plugin</artifactId>
