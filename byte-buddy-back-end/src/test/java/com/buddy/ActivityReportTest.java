@@ -24,7 +24,8 @@ class ActivityReportTest {
 
 	private static final List<StoredNote> NOTES = List.of(
 			new StoredNote("Game", new Document("_id", new ObjectId(LATE))
-					.append("away", "Portland TrailBlazers").append("home", "Detroit Pistons")),
+					.append("away", "Portland TrailBlazers").append("home", "Detroit Pistons")
+					.append("date", "2026-12-11")),
 			new StoredNote("Team", new Document("_id", new ObjectId(EARLY)).append("team", "Detroit Pistons")));
 
 	@Test
@@ -33,10 +34,12 @@ class ActivityReportTest {
 				Set.of("Portland Trail Blazers", "Detroit Pistons", "Miami Heat"), NOTES);
 		// The game note counts once overall, but for both teams.
 		assertEquals(List.of(EARLY, LATE), report.saved());
+		ActivityReport.Note early = new ActivityReport.Note(null, EARLY);
+		ActivityReport.Note late = new ActivityReport.Note("2026-12-11", LATE);
 		assertEquals(List.of(
-				new ActivityReport.Team("Detroit Pistons", List.of(EARLY, LATE)),
+				new ActivityReport.Team("Detroit Pistons", List.of(early, late)),
 				new ActivityReport.Team("Miami Heat", List.of()),
-				new ActivityReport.Team("Portland Trail Blazers", List.of(LATE))), report.teams());
+				new ActivityReport.Team("Portland Trail Blazers", List.of(late))), report.teams());
 	}
 
 	@Test

@@ -115,10 +115,11 @@ class ScoutingReportTest {
 	@Test
 	void gameNotesCountForBothTeams() {
 		StoredNote note = new StoredNote("Game", new Document("_id", new ObjectId())
-				.append("away", "Team 01").append("home", "Team 02").append("betByte", "Note"));
+				.append("away", "Team 01").append("home", "Team 02").append("betByte", "Note").append("date", "2026-12-16"));
 		ScoutingReport report = ScoutingReport.build(fullLeague(), List.of(note), null);
 		assertEquals(2, report.teams().size());
 		assertEquals("Team 01 at Team 02", report.teams().get(1).notes().get(0).about());
+		assertEquals("2026-12-16", report.teams().get(1).notes().get(0).date());
 	}
 
 	@Test

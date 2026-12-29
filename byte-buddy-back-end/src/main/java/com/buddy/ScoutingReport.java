@@ -39,8 +39,8 @@ public record ScoutingReport(Integer season, boolean ranked, List<Season> season
 	public record Stat(String name, double value, double leagueAverage, Integer rank) {
 	}
 
-	/** saved is when the note was submitted. */
-	public record Note(String kind, String about, String betByte, Date saved) {
+	/** date is the day the note is about, if one was picked. saved is when it was submitted. */
+	public record Note(String kind, String about, String betByte, String date, Date saved) {
 	}
 
 	/** A note as stored, with the kind of note it is. */
@@ -172,7 +172,7 @@ public record ScoutingReport(Integer season, boolean ranked, List<Season> season
 				.filter(n -> n.isAbout(team))
 				.sorted(Comparator.comparing((StoredNote n) -> n.document().getObjectId("_id")).reversed())
 				.map(n -> new Note(n.kind(), about(n.document()), n.document().getString("betByte"),
-						n.document().getObjectId("_id").getDate()))
+						n.document().getString("date"), n.document().getObjectId("_id").getDate()))
 				.toList();
 	}
 
