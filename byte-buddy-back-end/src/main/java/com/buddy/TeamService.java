@@ -13,6 +13,12 @@ public class TeamService {
 		this.teamRepository = teamRepository;
 	}
 	
+	public Document save(BetByteRequest request) {
+		Document document = request.toTeamDocument();
+		teamRepository.save(document);
+		return document;
+	}
+
 	public List<Document> getDocumentsByName(String team) {
 		List<Document> documents = teamRepository.getDocumentsByName(team);
 		return documents;

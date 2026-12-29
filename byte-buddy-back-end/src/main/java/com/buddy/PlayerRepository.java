@@ -30,6 +30,11 @@ public class PlayerRepository {
         this.playerCollection = db.getCollection(collectionName);
     }
     
+    /** Also adds the new _id, which records when the note was saved. */
+    public void save(Document document) {
+        playerCollection.insertOne(document);
+    }
+
     public List<Document> getDocumentsByName(String player) {
     	List<Document> documents = new ArrayList<>();
        return playerCollection.find(eq("player", player)).into(new ArrayList<>());

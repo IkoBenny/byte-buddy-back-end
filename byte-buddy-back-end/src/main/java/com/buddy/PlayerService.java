@@ -13,6 +13,12 @@ public class PlayerService {
 		this.playerRepository = playerRepository;
 	}
 	
+	public Document save(BetByteRequest request) {
+		Document document = request.toPlayerDocument();
+		playerRepository.save(document);
+		return document;
+	}
+
 	public List<Document> getDocumentsByName(String player) {
 		List<Document> documents = playerRepository.getDocumentsByName(player);
 		return documents;

@@ -24,6 +24,11 @@ public class TeamRepository {
         this.teamCollection = db.getCollection(collectionName);
     }
     
+    /** Also adds the new _id, which records when the note was saved. */
+    public void save(Document document) {
+        teamCollection.insertOne(document);
+    }
+
     public List<Document> getDocumentsByName(String team) {
     	List<Document> documents = new ArrayList<>();
        return teamCollection.find(eq("team", team)).into(new ArrayList<>());
