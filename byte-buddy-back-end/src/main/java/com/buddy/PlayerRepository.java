@@ -1,6 +1,7 @@
 package com.buddy;
 
-import static com.mongodb.client.model.Filters.eq;
+import static com.buddy.NameFilter.narrow;
+import static com.mongodb.client.model.Filters.empty;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -10,16 +11,19 @@ import java.util.Date;
 import java.util.List;
 
 import org.bson.Document;
+import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
 import org.springframework.stereotype.Repository;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Sorts;
 
 import static com.mongodb.client.model.Filters.*;
 
 @Repository
 public class PlayerRepository {
+    private static final int MAX_NOTES = 100;
     private String collectionName = "betBytePlayersNba";
     private String databaseName ="bet-buddy";
     private final MongoCollection<Document> playerCollection;
@@ -35,11 +39,15 @@ public class PlayerRepository {
         playerCollection.insertOne(document);
     }
 
-    public List<Document> getDocumentsByName(String player) {
-    	List<Document> documents = new ArrayList<>();
-       return playerCollection.find(eq("player", player)).into(new ArrayList<>());
+    /** The newest matching notes. Blank searches match everything. */
+    public List<Document> find(String team, String player) {
+        Bson filter = narrow(narrow(empty(), "team", team), "player", player);
+        return playerCollection.find(filter)
+                .sort(Sorts.descending("_id"))
+                .limit(MAX_NOTES)
+                .into(new ArrayList<>());
     }
-    
+
     public List<Document> getDocumentsByDate(int day, int month, int year) {
 		List<Document> documents = new ArrayList<>();
 		ZoneId zone = ZoneId.systemDefault();

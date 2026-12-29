@@ -22,10 +22,12 @@ public class PlayerController {
 		this.playerService = playerService;
 	}
 
+	// With nothing to search for, returns the newest notes.
 	@CrossOrigin(origins = "*")
 	@GetMapping("/players")
-    public List<Document> getByteWithPlayerName(@RequestParam(required = true, name="player") String player) {
-        return playerService.getDocumentsByName(player);
+    public List<Document> getPlayers(@RequestParam(required = false, name="team") String team,
+    		@RequestParam(required = false, name="player") String player) {
+        return playerService.find(team, player);
     }
 	
 	@CrossOrigin(origins = "*")

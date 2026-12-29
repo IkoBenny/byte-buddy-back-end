@@ -22,10 +22,11 @@ public class TeamController {
 		this.teamService = teamService;
 	}
 
+	// With nothing to search for, returns the newest notes.
 	@CrossOrigin(origins = "*")
 	@GetMapping("/teams")
-    public List<Document> getByteWithPlayerName(@RequestParam(required = true, name="team") String team) {
-        return teamService.getDocumentsByName(team);
+    public List<Document> getTeams(@RequestParam(required = false, name="team") String team) {
+        return teamService.find(team);
     }
 	
 	// No @CrossOrigin here: only the UI served by this app may save.

@@ -19,8 +19,7 @@ public class TeamService {
 		return document;
 	}
 
-	public List<Document> getDocumentsByName(String team) {
-		List<Document> documents = teamRepository.getDocumentsByName(team);
-		return documents;
+	public List<Document> find(String team) {
+		return teamRepository.find(team);
 	}
 }

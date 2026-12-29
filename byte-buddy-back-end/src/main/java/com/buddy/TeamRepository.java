@@ -1,6 +1,7 @@
 package com.buddy;
 
-import static com.mongodb.client.model.Filters.eq;
+import static com.buddy.NameFilter.narrow;
+import static com.mongodb.client.model.Filters.empty;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,9 +12,11 @@ import org.springframework.stereotype.Repository;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Sorts;
 
 @Repository
 public class TeamRepository {
+    private static final int MAX_NOTES = 100;
     private String collectionName = "betByteTeamsNba";
     private String databaseName ="bet-buddy";
     
@@ -29,8 +32,11 @@ public class TeamRepository {
         teamCollection.insertOne(document);
     }
 
-    public List<Document> getDocumentsByName(String team) {
-    	List<Document> documents = new ArrayList<>();
-       return teamCollection.find(eq("team", team)).into(new ArrayList<>());
+    /** The newest matching notes. A blank search matches everything. */
+    public List<Document> find(String team) {
+        return teamCollection.find(narrow(empty(), "team", team))
+                .sort(Sorts.descending("_id"))
+                .limit(MAX_NOTES)
+                .into(new ArrayList<>());
     }
 }

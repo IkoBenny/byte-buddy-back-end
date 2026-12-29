@@ -20,6 +20,16 @@ class NameFilterTest {
 	}
 
 	@Test
+	void ignoresSpacesAndPunctuation() {
+		assertTrue(matches("Shai Gilgeous Alexander", "Shai Gilgeous-Alexander"));
+		assertTrue(matches("JB Bickerstaff", "J.B. Bickerstaff"));
+		assertTrue(matches("Royce ONeale.", "Royce O'Neale"));
+		assertTrue(matches("Portland Trail Blazers", "Portland TrailBlazers"));
+		assertTrue(matches("trailblazers", "Portland Trail Blazers"));
+		assertFalse(matches("Jalen Brown", "Jaylen Brown"));
+	}
+
+	@Test
 	void treatsSymbolsAsPlainText() {
 		assertFalse(matches(".*", "Detroit Pistons"));
 	}

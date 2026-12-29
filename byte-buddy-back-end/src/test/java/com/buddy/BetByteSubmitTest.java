@@ -77,7 +77,13 @@ class BetByteSubmitTest {
 	}
 
 	@Test
-	void findsGamesAndCoachesWithOptionalSearches() throws Exception {
+	void searchesAreOptional() throws Exception {
+		mvc.perform(get("/players")).andExpect(status().isOk());
+		verify(players).find(null, null);
+		mvc.perform(get("/players").param("player", "Cade")).andExpect(status().isOk());
+		verify(players).find(null, "Cade");
+		mvc.perform(get("/teams")).andExpect(status().isOk());
+		verify(teams).find(null);
 		mvc.perform(get("/games")).andExpect(status().isOk());
 		verify(games).find(null, null);
 		mvc.perform(get("/coaches").param("team", "Pistons").param("coach", "Bickerstaff"))

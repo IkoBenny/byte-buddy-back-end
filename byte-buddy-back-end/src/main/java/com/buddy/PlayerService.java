@@ -19,9 +19,8 @@ public class PlayerService {
 		return document;
 	}
 
-	public List<Document> getDocumentsByName(String player) {
-		List<Document> documents = playerRepository.getDocumentsByName(player);
-		return documents;
+	public List<Document> find(String team, String player) {
+		return playerRepository.find(team, player);
 	}
 	
 	public List<Document> getDocumentsByDate(int day, int month, int year) {
